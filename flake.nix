@@ -144,13 +144,13 @@
 
         autoPubspecLock = "${dan-xi-src}/pubspec.lock";
         gitHashes = {
-          flutter_inappwebview_linux = "sha256-alwvKGs1mnM+JGOGBzV8d6PRAcAXaZA6AZ08X7zd6/M=";
+          flutter_inappwebview_linux = "sha256-UzGSbufj1+Usxsz44QTozLayS9s6ZDKhvx0ETl/lBVQ=";
           flutter_markdown_plus = "sha256-W+3D4BSkIiJvN3qRuh5mKk+6jQsAZ3E92JI+7G3Ttmk=";
           flutter_progress_dialog = "sha256-L8TD7HXLQdqnQHU40fOrtCEa962WCB1Gm5bHy0TB6JI=";
           flutter_secure_storage_linux = "sha256-cFNHW7dAaX8BV7arwbn68GgkkBeiAgPfhMOAFSJWlyY=";
           ical = "sha256-/f51DJkshr3VQ8CJdh7k+lNJ2gohCl2iI9Vx1YRol8Q=";
           linkify = "sha256-IgSrhN5EkTM+Wua5Ns5rS90iR5zSlA3QpVWWXJYE6sQ=";
-          receive_intent = "sha256-wzYDVZZdaoxwCXLJLJDTNUzpl/brroUSyjB9s2AAWl8=";
+          receive_intent = "sha256-6HBWEAmiD8m6Cjqrle3yPma0m8uUeWjXWKUifgwkk1Q=";
           xiao_mi_push_plugin = "sha256-pEKdVbOTfPEaBB/k0VZdI8G4rv6N3pHeX2dvovGVQaI=";
         };
 

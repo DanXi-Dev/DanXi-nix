@@ -3,6 +3,7 @@
 , fetchFromGitHub
 , flutter
 , glib
+, libdrm
 , libGL
 , libsecret
 , libsoup_3
@@ -55,6 +56,7 @@ flutter.buildFlutterApplication {
     libxkbcommon
     libGL
     wayland
+    libdrm
   ];
 
   customSourceBuilders = {
