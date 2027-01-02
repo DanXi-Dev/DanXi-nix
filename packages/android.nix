@@ -5,7 +5,7 @@
   danXiRepo,
   flutter,
   gradle_9,
-  jdk23,
+  jdk27,
   lib,
 }:
 
@@ -43,7 +43,7 @@ in
 
   nativeBuildInputs = [
     gradle_9
-    jdk23
+    jdk27
   ];
 
   mitmCache = gradle_9.fetchDeps {
