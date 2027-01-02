@@ -3,7 +3,6 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    nixpkgs-jdk23.url = "github:nixos/nixpkgs?ref=25.05";
     nix-wpe-webkit.url = "github:eval-exec/nix-wpe-webkit";
 
     dan-xi-src = {
@@ -16,7 +15,6 @@
     {
       self,
       nixpkgs,
-      nixpkgs-jdk23,
       nix-wpe-webkit,
       dan-xi-src,
     }:
@@ -46,70 +44,16 @@
           ];
         android_sdk.accept_license = true;
       };
-      pkgsJdk23 = import nixpkgs-jdk23 { inherit system; };
       pkgs = import nixpkgs {
         inherit system;
         overlays = [
           nix-wpe-webkit.overlays.default
-          (final: prev: { inherit (pkgsJdk23) jdk23; })
         ];
         config = unfreeConfig;
       };
 
       androidBuildToolsVersion = "36.0.0";
-      # DanXi pins NDK 30.0.16138531 (r30-beta3), which nixpkgs'
-      # androidenv repo.json does not list yet. Ship it in the SDK
-      # anyways so that Gradle never attempts to auto-install an SDK
-      # package: it cannot write into the read-only /nix/store SDK, and
-      # its license is android-sdk-preview-license, which the nix SDK
-      # does not even declare. NDK entry and checksum taken from
-      # https://dl.google.com/android/repository/repository2-1.xml.
-      androidRepoJson =
-        let
-          repo = builtins.fromJSON (
-            builtins.readFile "${pkgs.path}/pkgs/development/mobile/androidenv/repo.json"
-          );
-        in
-        pkgs.writeText "android-repo.json" (
-          builtins.toJSON (
-            repo
-            // {
-              packages = repo.packages // {
-                ndk = repo.packages.ndk // {
-                  "30.0.16138531-rc3" = {
-                    archives = [
-                      {
-                        arch = "all";
-                        os = "linux";
-                        sha1 = "f66e852ac01a57f74bcf6fd96dcea04dda5ea392";
-                        size = 738755979;
-                        url = "https://dl.google.com/android/repository/android-ndk-r30-beta3-linux.zip";
-                      }
-                    ];
-                    displayName = "NDK (Side by side) 30.0.16138531";
-                    license = "android-sdk-preview-license";
-                    name = "ndk";
-                    path = "ndk/30.0.16138531";
-                    revision = "30.0.16138531";
-                    "revision-details" = {
-                      "major:0" = "30";
-                      "minor:1" = "0";
-                      "micro:2" = "16138531";
-                      "preview:3" = "3";
-                    };
-                    "type-details" = {
-                      "element-attributes" = {
-                        "xsi:type" = "ns5:genericDetailsType";
-                      };
-                    };
-                  };
-                };
-              };
-            }
-          )
-        );
       androidPkg = pkgs.androidenv.composeAndroidPackages {
-        repoJson = androidRepoJson;
         platformVersions = [
           "35"
           "36"
@@ -120,7 +64,7 @@
         includeNDK = true;
         ndkVersions = [
           "28.2.13676358"
-          "30.0.16138531-rc3"
+          "30.0.16248370"
         ];
       };
       androidSdk = androidPkg.androidsdk;
@@ -144,10 +88,10 @@
 
         autoPubspecLock = "${dan-xi-src}/pubspec.lock";
         gitHashes = {
-          flutter_inappwebview_linux = "sha256-UzGSbufj1+Usxsz44QTozLayS9s6ZDKhvx0ETl/lBVQ=";
-          flutter_markdown_plus = "sha256-W+3D4BSkIiJvN3qRuh5mKk+6jQsAZ3E92JI+7G3Ttmk=";
+          flutter_inappwebview_linux = "sha256-O5B2FSLgyS/7gm8rzbsZIAGsQbwE9uJ2w6FJA7USUCU=";
+          flutter_markdown_plus = "sha256-6cEPKSZAnGXFmqXSka2BSYbTZM+x7lDA+puZUkyycMc=";
+          flutter_platform_widgets = "sha256-JzMTRta3tEl0DMDpLOBZE4AvofXVze6BmOnzhZ3am4k=";
           flutter_progress_dialog = "sha256-L8TD7HXLQdqnQHU40fOrtCEa962WCB1Gm5bHy0TB6JI=";
-          flutter_secure_storage_linux = "sha256-cFNHW7dAaX8BV7arwbn68GgkkBeiAgPfhMOAFSJWlyY=";
           ical = "sha256-/f51DJkshr3VQ8CJdh7k+lNJ2gohCl2iI9Vx1YRol8Q=";
           linkify = "sha256-IgSrhN5EkTM+Wua5Ns5rS90iR5zSlA3QpVWWXJYE6sQ=";
           receive_intent = "sha256-6HBWEAmiD8m6Cjqrle3yPma0m8uUeWjXWKUifgwkk1Q=";
@@ -210,8 +154,8 @@
         '';
 
         generateDartFiles = ''
-          packageRun intl_utils -e generate
-          packageRun build_runner build --delete-conflicting-outputs
+          flutter gen-l10n
+          packageRun build_runner build
         '';
       };
       danXiPackagesDefault = pkgs.callPackage ./packages {
