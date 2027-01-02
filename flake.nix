@@ -88,7 +88,7 @@
 
         autoPubspecLock = "${dan-xi-src}/pubspec.lock";
         gitHashes = {
-          flutter_inappwebview_linux = "sha256-UzGSbufj1+Usxsz44QTozLayS9s6ZDKhvx0ETl/lBVQ=";
+          flutter_inappwebview_linux = "sha256-O5B2FSLgyS/7gm8rzbsZIAGsQbwE9uJ2w6FJA7USUCU=";
           flutter_markdown_plus = "sha256-6cEPKSZAnGXFmqXSka2BSYbTZM+x7lDA+puZUkyycMc=";
           flutter_platform_widgets = "sha256-JzMTRta3tEl0DMDpLOBZE4AvofXVze6BmOnzhZ3am4k=";
           flutter_progress_dialog = "sha256-L8TD7HXLQdqnQHU40fOrtCEa962WCB1Gm5bHy0TB6JI=";
